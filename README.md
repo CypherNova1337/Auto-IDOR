@@ -1,11 +1,11 @@
 # Auto-IDOR
 
-Proves one user can read another user's data — instead of guessing from status codes.
+Proves one user can read another user's data, instead of guessing from status codes.
 
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square)
 
-## What it does
+## What this is
 
 An application shows you your own invoice at:
 
@@ -13,8 +13,8 @@ An application shows you your own invoice at:
 https://app.example/api/invoices/1042
 ```
 
-Change `1042` to `1041` and you might get somebody else's. That's IDOR — broken
-object-level authorisation — and it's one of the most common serious bugs on the
+Change `1042` to `1041` and you might get somebody else's. That's IDOR, broken
+object-level authorisation, and its one of the most common serious bugs on the
 web, because the check that should say "is this yours?" is easy to forget on one
 endpoint out of two hundred.
 
@@ -26,18 +26,18 @@ works. Status codes describe the response, not who was allowed to see what.
 Auto-IDOR tests it differently. You give it two real accounts. It logs in as
 both, asks each of them for objects belonging to the other, and compares what
 comes back against what each user legitimately sees. A finding means **user A
-received user B's data** — the actual content, confirmed — rather than "an
+received user B's data** (the actual content, confirmed) rather than "an
 endpoint returned 200."
 
-## Why you'd use it
+## What's different
 
 - **Findings are provable.** Each one is a comparison between two identities, so
   the report writes itself and a triager can reproduce it.
-- **Fewer false positives**, because it never infers authorisation from a status
+- Fewer false positives, because it never infers authorisation from a status
   code.
-- **Checks the anonymous case too** — sometimes the endpoint needs no session at
+- Checks the anonymous case too: sometimes the endpoint needs no session at
   all.
-- **Takes a raw Burp request**, so you can test the exact call you just watched
+- Takes a raw Burp request, so you can test the exact call you just watched
   the app make.
 - **Tries encodings and method changes**, catching checks that are enforced on
   `GET` but not `PUT`, or bypassed by a URL-encoded id.
@@ -109,34 +109,34 @@ auto-idor run -c scan.yaml --proxy http://127.0.0.1:8080
 
 | Flag | Default | What it does |
 |---|---|---|
-| `-u` | — | Target URL containing `{id}` |
-| `-r` | — | Raw HTTP request file (`-` for stdin) |
-| `--mark` | — | Value in the raw request to use as the id slot |
-| `--token-a` / `--token-b` | — | Bearer token per identity |
-| `--cookie-a` / `--cookie-b` | — | Cookies per identity (repeatable) |
-| `-H` / `--header-b` | — | Extra headers per identity (repeatable) |
-| `--owns-a` / `--owns-b` | — | Ids each user legitimately owns |
-| `--secret-a` / `--secret-b` | — | A string only that user should ever see |
-| `--encodings` | — | Encoding variants to try on the id |
-| `--method-tamper` | — | Also retry with other HTTP methods |
+| `-u` | | Target URL containing `{id}` |
+| `-r` | | Raw HTTP request file (`-` for stdin) |
+| `--mark` | | Value in the raw request to use as the id slot |
+| `--token-a` / `--token-b` | | Bearer token per identity |
+| `--cookie-a` / `--cookie-b` | | Cookies per identity (repeatable) |
+| `-H` / `--header-b` | | Extra headers per identity (repeatable) |
+| `--owns-a` / `--owns-b` | | Ids each user legitimately owns |
+| `--secret-a` / `--secret-b` | | A string only that user should ever see |
+| `--encodings` | | Encoding variants to try on the id |
+| `--method-tamper` | | Also retry with other HTTP methods |
 | `--no-anonymous` | off | Skip the unauthenticated baseline |
 | `--threads` | `8` | Concurrent workers |
 | `--delay` | `0` | Seconds between requests per worker |
-| `--proxy` | — | Proxy URL, e.g. Burp |
+| `--proxy` | | Proxy URL, e.g. Burp |
 | `--all` | off | Keep going instead of stopping at the first hit |
-| `-o` | — | Output directory |
+| `-o` | | Output directory |
 
-## Good to know
+## Things to know
 
-- **`--secret-a` / `--secret-b` make it much sharper.** Give it a string only
-  that user should ever see — a name, an email, an account number — and a
+- `--secret-a` / `--secret-b` make it much sharper. Give it a string only
+  that user should ever see (a name, an email, an account number) and a
   crossover becomes unambiguous rather than inferred.
 - **Two accounts are required.** With one identity there's nothing to compare
-  against, and you're back to guessing from status codes.
-- **It writes as well as reads.** With `--method-tamper` it will try `PUT` and
+  against, and your back to guessing from status codes.
+- It writes as well as reads. With `--method-tamper` it will try `PUT` and
   `DELETE`. Don't point that at production data you care about.
-- **Sequential ids aren't the only kind.** UUIDs can be just as vulnerable if
-  the check is missing — you just need to know a valid one, which is what
+- Sequential ids aren't the only kind. UUIDs can be just as vulnerable if
+  the check is missing: you just need to know a valid one, which is what
   `--owns-b` is for.
 
 ## Authorised use
@@ -148,4 +148,4 @@ testing.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT: see [LICENSE](LICENSE).

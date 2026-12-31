@@ -2,8 +2,8 @@
 
 Every identity gets its own :class:`requests.Session` so cookies set by the
 server during auth stay isolated between identities. A single placeholder token
-(default ``{id}``) is substituted throughout the request template — path, query,
-headers, cookies and JSON/form bodies at any nesting depth — which is what lets
+(default ``{id}``) is substituted throughout the request template - path, query,
+headers, cookies and JSON/form bodies at any nesting depth - which is what lets
 the engine inject an object reference wherever the application actually reads it.
 """
 
